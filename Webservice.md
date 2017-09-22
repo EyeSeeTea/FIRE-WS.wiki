@@ -104,7 +104,7 @@
 - code: String
 - url: String
 - bulkNumber: String
-- Vendor: String
+- vendor: String
 - created: Date
 - activated: Date
 - depleted: Date
