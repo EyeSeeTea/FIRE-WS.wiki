@@ -2,14 +2,13 @@
 
 ## From sources
 
-For my (@tokand) tests I installed Kamailio 5.0.3 from sources on ArchLinux following this guide:
+Kamailio 5.0.3 installed from sources on Amazon Linus following this guide:
 
 https://kamailio.org/docs/tutorials/5.0.x/kamailio-install-guide-git/
 
-I had to add some modules to `modules.lst` so it could be started:
-
 ```
-make include_modules="db_mysql presence presence_xml tls websocket" cfg
+$ sudo yum install bison flex mysql-devel libxml2-devel unistr.h 
+$ make include_modules="db_mysql presence presence_xml tls websocket" cfg
 ```
 
 ## Debian/Ubuntu
@@ -30,10 +29,32 @@ I used this mail Kamailio file (though the default included in Kamailio also wor
 
 https://github.com/saycel/Saycel.Phone/blob/testing/kamailio-setup/kamailio.cfg
 
-To run it in the foreground (better for debugging):
+Copy it to `/usr/local/kamailio/etc/kamailio/kamailio.cfg`. Fix the kamailio modules path if you installed from sources:
 
 ```
-$ sudo kamailio -D -f kamailio.cfg
+# kamailio.cfg
+mpath="/usr/local/kamailio/lib64/kamailio/modules/"
 ```
 
-Create users using `kamctl` as described in the guides linked before. You should be able now to make calls between users using SIP phones. For my tests I used two Android devices with [CSipSimple](https://play.google.com/store/apps/details?id=com.csipsimple&hl=en).
+Use this self-signed certificate (pem/key files) from:
+
+https://github.com/weave-lab/kamailio-nsq/blob/master/env/kamailio/
+
+Create users using `kamctl` as described in the guides linked before. You should be able now to make calls between users using SIP phones. 
+
+# Start
+
+```
+$ sudo /usr/local/kamailio/sbin/kamctl start
+```
+
+# Test on SIP Phone
+
+Using [CSipSimple](https://play.google.com/store/apps/details?id=com.csipsimple&hl=en):
+
+Accounts -> Add account -> Generic wizards -> Basic
+
+- Name: est
+- User: 1
+- Server: dev.eyeseetea.com
+- Password: SOMEPASSWORD
