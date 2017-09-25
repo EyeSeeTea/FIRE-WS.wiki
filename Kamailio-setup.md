@@ -2,18 +2,20 @@
 
 ## From sources
 
-Kamailio 5.0.3 installed from sources on Amazon Linus following this guide:
+Kamailio stable (5.0.3) installed from sources on Amazon Linux following this guide:
 
 https://kamailio.org/docs/tutorials/5.0.x/kamailio-install-guide-git/
 
 ```
-$ sudo yum install bison flex mysql-devel libxml2-devel unistr.h 
+$ sudo yum install bison flex mysql-devel libxml2-devel libunistring-devel
 $ make include_modules="db_mysql presence presence_xml tls websocket" cfg
+$ make all
+$ sudo make install
 ```
 
 ## Debian/Ubuntu
 
-For Debian/Ubuntu systems it's better to use the official packages, use this guide:
+For Debian/Ubuntu systems we could use the official packages, use this guide:
 
 http://kamailio.org/docs/tutorials/devel/kamailio-install-guide-deb/
 
@@ -27,11 +29,7 @@ $ sudo apt-get install kamailio-mysql-modules kamailio-presence-modules kamailio
 
 If installed in a EC2 instance make sure you open TCP:5060 and UPD:5060 in your security group.
 
-We can use this main kamailio file:
-
-https://github.com/saycel/Saycel.Phone/blob/testing/kamailio-setup/kamailio.cfg
-
-Copy it to `/usr/local/kamailio/etc/kamailio/kamailio.cfg` and tweak it to look like this:
+We can use this [main](https://github.com/saycel/Saycel.Phone/blob/testing/kamailio-setup/kamailio.cfg) kamailio file. Copy it to `/usr/local/kamailio/etc/kamailio/kamailio.cfg` and tweak it to look like this:
 
 ```
 # kamailio.cfg
@@ -46,19 +44,23 @@ modparam("tls", "config", "/usr/local/kamailio/etc/kamailio/tls.cfg")
 ...
 ```
 
-Use this self-signed certificate (pem/key files) from [kamailio-nsq](https://github.com/weave-lab/kamailio-nsq/blob/master/env/kamailio/)
+Use this self-signed certificate (pem/key files) from [kamailio-nsq](https://github.com/weave-lab/kamailio-nsq/blob/master/env/kamailio/) and copy to the required path (`/usr/local/kamailio/etc/kamailio/`)
 
-Create users using `kamctl` as described in the guides linked before. You should be able now to make calls between users using SIP phones: 
+Create users using `kamctl` as described in the guides linked before. 
 
-`$ kamctl add NUMBER PASSWORD`
+```
+$ kamctl add 1 SOMEPASSWORD
+$ kamctl add 2 SOMEOTHERPASSWORD
+```
 
-# Start
+# Start/stop the daemon
 
 ```
 $ sudo /usr/local/kamailio/sbin/kamctl start
+$ sudo /usr/local/kamailio/sbin/kamctl stop
 ```
 
-# Test on SIP Phone
+# Test on a SIP Phone
 
 Using [CSipSimple](https://play.google.com/store/apps/details?id=com.csipsimple&hl=en):
 
