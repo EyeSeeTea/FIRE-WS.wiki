@@ -25,7 +25,9 @@ $ sudo apt-get install kamailio-mysql-modules kamailio-presence-modules kamailio
 
 # Setup
 
-I used this mail Kamailio file (though the default included in Kamailio also worked):
+If installed in a EC2 instance make sure you open TCP:5060 and UPD:5060 in your security group.
+
+We can use this main kamailio file:
 
 https://github.com/saycel/Saycel.Phone/blob/testing/kamailio-setup/kamailio.cfg
 
@@ -54,7 +56,7 @@ Using [CSipSimple](https://play.google.com/store/apps/details?id=com.csipsimple&
 
 Accounts -> Add account -> Generic wizards -> Basic
 
-- Name: est
+- Name: 1@dev.est
 - User: 1
-- Server: dev.eyeseetea.com
+- Server: dev.eyeseetea.com:5060
 - Password: SOMEPASSWORD
