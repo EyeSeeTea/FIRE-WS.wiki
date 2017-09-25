@@ -9,7 +9,7 @@ https://kamailio.org/docs/tutorials/5.0.x/kamailio-install-guide-git/
 I had to add some modules to `modules.lst` so it could be started:
 
 ```
-include_modules=db_mysql presence presence_xml tls websocket
+make include_modules="db_mysql presence presence_xml tls websocket" cfg
 ```
 
 ## Debian/Ubuntu
