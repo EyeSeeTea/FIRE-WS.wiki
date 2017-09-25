@@ -31,18 +31,26 @@ We can use this main kamailio file:
 
 https://github.com/saycel/Saycel.Phone/blob/testing/kamailio-setup/kamailio.cfg
 
-Copy it to `/usr/local/kamailio/etc/kamailio/kamailio.cfg`. Fix the kamailio modules path if you installed from sources:
+Copy it to `/usr/local/kamailio/etc/kamailio/kamailio.cfg` and tweak it to look like this:
 
 ```
 # kamailio.cfg
+...
+#!substdef "!MY_IP_ADDR!172.31.45.96!g"
+#!substdef "!MY_DOMAIN!dev.eyeseetea.com!g"
+...
+#!define DBURL "mysql://kamailio:kamailiorw@localhost/kamailio"
 mpath="/usr/local/kamailio/lib64/kamailio/modules/"
+...
+modparam("tls", "config", "/usr/local/kamailio/etc/kamailio/tls.cfg")
+...
 ```
 
-Use this self-signed certificate (pem/key files) from:
+Use this self-signed certificate (pem/key files) from [kamailio-nsq](https://github.com/weave-lab/kamailio-nsq/blob/master/env/kamailio/)
 
-https://github.com/weave-lab/kamailio-nsq/blob/master/env/kamailio/
+Create users using `kamctl` as described in the guides linked before. You should be able now to make calls between users using SIP phones: 
 
-Create users using `kamctl` as described in the guides linked before. You should be able now to make calls between users using SIP phones. 
+`$ kamctl add NUMBER PASSWORD`
 
 # Start
 
