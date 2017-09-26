@@ -68,6 +68,8 @@
 - created: Date
 - updated: Date
 - lastAccess: Date
+- sip:
+  - host: String
 
 ## Notifications
 
