@@ -82,6 +82,9 @@
   - "newUserAccepted". Extra fields:
     - newUserRequest: NewUserRequest
     - message: String
+  - "newUserRejected". Extra fields:
+    - newUserRequest: NewUserRequest
+    - message: String
   - "messageSent". Extra fields:
     - message: Message
   - "profileUpdated". Extra fields:
