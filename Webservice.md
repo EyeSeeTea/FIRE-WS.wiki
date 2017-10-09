@@ -26,7 +26,6 @@
 ### Billing
 
 - GET /pricing -> Pricing
-- PATCH /pricing : Pricing -> STATUS
 
 ## WifiCall
 
@@ -75,7 +74,6 @@
 
 - id: Int
 - created: Date
-- seen: Bool
 - type: String
   - "newUserRequest". Extra fields:
     - newUserRequest: NewUserRequest
