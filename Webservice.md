@@ -79,10 +79,10 @@
     - newUserRequest: NewUserRequest
   - "newUserAccepted". Extra fields:
     - newUserRequest: NewUserRequest
-    - message: String
+    - message: Message (from admin to the user)
   - "newUserRejected". Extra fields:
     - newUserRequest: NewUserRequest
-    - message: String
+    - message: Message (from admin to the user)
   - "messageSent". Extra fields:
     - message: Message
   - "profileUpdated". Extra fields:
